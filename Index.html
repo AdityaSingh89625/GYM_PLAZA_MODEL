@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Shree Fitness | Unisex Gym | Transform Your Body</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper Carousel CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      color: #f0f0f0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff3a1f;
+      border-radius: 10px;
+    }
+
+    /* Glassmorphism / neon variables */
+    :root {
+      --bg-dark: #0a0a0a;
+      --card-bg: rgba(20, 20, 30, 0.65);
+      --glow-red: #ff331f;
+      --glow-orange: #ff6a2c;
+      --neon-border: 0 0 10px rgba(255, 51, 31, 0.4);
+    }
+
+    /* Navbar Sticky */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 60, 30, 0.2);
+      transition: 0.3s ease;
+      padding: 1rem 2rem;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ff4411);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #eee;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #ff4a2a;
+      text-shadow: 0 0 5px #ff4a2a;
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #ff5722;
+    }
+    /* mobile menu */
+    @media (max-width: 950px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(0,0,0,0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: start;
+        padding-top: 4rem;
+        gap: 2rem;
+        transition: 0.4s ease;
+        border-right: 1px solid #ff3a1f;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 5% 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .hero {
+      min-height: 100vh;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35) contrast(1.2);
+      z-index: -1;
+      transform: scale(1.05);
+      transition: transform 10s ease;
+    }
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ff5e2e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      color: #ddd;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(95deg, #ff3a1f, #ff6a2c);
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 58, 31, 0.4);
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px #ff4a2a;
+    }
+    .btn-outline {
+      border: 2px solid #ff4a2a;
+      background: transparent;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: #ff3a1f;
+      border-color: #ff3a1f;
+      transform: scale(1.05);
+    }
+
+    /* glass cards */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 90, 40, 0.2);
+      border-radius: 28px;
+      padding: 1.5rem;
+      transition: all 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .glass-card:hover {
+      border-color: #ff4a2a;
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -10px rgba(255, 58, 31, 0.3);
+    }
+
+    /* stats counters */
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .stat-item {
+      text-align: center;
+      flex: 1;
+    }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ff5722;
+    }
+
+    /* plans */
+    .plans-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .plan-card {
+      flex: 1;
+      min-width: 250px;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 2rem;
+      transition: 0.3s;
+      text-align: center;
+      border: 1px solid rgba(255,70,30,0.3);
+    }
+    .plan-card.popular {
+      border: 2px solid #ff3a1f;
+      transform: scale(1.02);
+      background: rgba(30,20,15,0.8);
+    }
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ff5e2e;
+    }
+    .trainers-grid, .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .trainer-card img, .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: transform 0.5s;
+    }
+    .trainer-card:hover img, .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .social-icons a {
+      color: #ff7744;
+      margin: 0 8px;
+      font-size: 1.2rem;
+    }
+    /* masonry gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    /* swiper testimonials */
+    .testimonial-swiper .swiper-slide {
+      background: rgba(15,15,20,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 2rem;
+    }
+    .rating i {
+      color: gold;
+    }
+
+    /* BMI */
+    .bmi-box {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    input, select {
+      background: #1e1e2a;
+      border: 1px solid #ff5e2e;
+      padding: 12px;
+      border-radius: 40px;
+      color: white;
+      width: 100%;
+      margin: 8px 0;
+    }
+    button {
+      background: #ff3a1f;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Contact */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-form, .map-info {
+      flex: 1;
+    }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border-radius: 24px;
+    }
+    .whatsapp-btn {
+      background: #25d366;
+      padding: 12px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    footer {
+      background: #030303;
+      padding: 40px 5% 20px;
+      border-top: 1px solid #ff3a1f30;
+      text-align: center;
+    }
+    .footer-social a {
+      margin: 0 12px;
+      font-size: 1.5rem;
+      transition: 0.2s;
+    }
+    .footer-social a:hover {
+      text-shadow: 0 0 8px #ff4a2a;
+    }
+    @media (max-width: 760px) {
+      section { padding: 70px 5% 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">SHREE FITNESS</div>
+    <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <video autoplay muted loop playsinline class="hero-bg">
+    <source src="https://videos.pexels.com/video-files/4164578/4164578-uhd_2560_1440_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1>TRANSFORM YOUR BODY</h1>
+    <p>Train Hard. Stay Strong. Become Unstoppable.</p>
+    <div class="btn-group">
+      <a href="#plans" class="btn btn-primary">Join Now</a>
+      <a href="#plans" class="btn btn-outline">View Plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section with Counters -->
+<section id="about">
+  <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Ignite Your <span style="color:#ff5722;">Potential</span></h2>
+  <div class="glass-card" style="padding:2rem;">
+    <p style="font-size:1.2rem; margin-bottom:2rem;">Shree Fitness & Unisex Gym - where grit meets elegance. Premium equipment, expert guidance, and community that fuels you. Be part of the transformation.</p>
+    <div class="stats-grid" id="counterSection">
+      <div class="stat-item"><div class="stat-number" data-target="386">0</div><p>Active Members</p></div>
+      <div class="stat-item"><div class="stat-number" data-target="12">0</div><p>Expert Trainers</p></div>
+      <div class="stat-item"><div class="stat-number" data-target="85">0</div><p>Equipment Units</p></div>
+      <div class="stat-item"><div class="stat-number" data-target="7">0</div><p>Years Experience</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Membership Plans -->
+<section id="plans">
+  <h2 style="font-size:2.5rem; text-align:center;">CHOOSE YOUR <span style="color:#ff5722;">BATTLE PLAN</span></h2>
+  <div class="plans-container" style="margin-top:3rem;">
+    <div class="plan-card"><h3>BASIC</h3><div class="plan-price">₹999<span style="font-size:1rem;">/mo</span></div><ul style="margin:1rem 0; list-style:none;"><li>✔️ Gym Access</li><li>✔️ Locker Room</li><li>✔️ Basic Guidance</li></ul><button class="btn-primary" style="width:100%;">Join Now</button></div>
+    <div class="plan-card popular"><h3>PRO <span style="background:#ff3a1f; font-size:0.7rem; padding:2px 8px; border-radius:40px;">🔥 POPULAR</span></h3><div class="plan-price">₹1599<span style="font-size:1rem;">/mo</span></div><ul style="margin:1rem 0; list-style:none;"><li>✔️ All Basic +</li><li>✔️ Group Classes</li><li>✔️ Nutrition Guide</li><li>✔️ Personal Trainer (2x/wk)</li></ul><button class="btn-primary" style="width:100%;">Get Pro</button></div>
+    <div class="plan-card"><h3>ELITE</h3><div class="plan-price">₹2499<span style="font-size:1rem;">/mo</span></div><ul style="margin:1rem 0; list-style:none;"><li>✔️ 1-on-1 Coaching</li><li>✔️ Unlimited Classes</li><li>✔️ Recovery Area</li><li>✔️ Exclusive Merch</li></ul><button class="btn-primary" style="width:100%;">Go Elite</button></div>
+  </div>
+</section>
+
+<!-- Trainers Section -->
+<section id="trainers">
+  <h2 style="font-size:2.5rem; text-align:center;">MEET THE <span style="color:#ff5722;">TRAINERS</span></h2>
+  <div class="trainers-grid" id="trainersGrid"></div>
+</section>
+
+<!-- Gallery / Real Results -->
+<section id="gallery">
+  <h2 style="font-size:2.5rem; text-align:center;">REAL <span style="color:#ff5722;">RESULTS</span></h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- Testimonials Swiper -->
+<section>
+  <h2 style="font-size:2.5rem; text-align:center;">WHAT MEMBERS <span style="color:#ff5722;">SAY</span></h2>
+  <div class="swiper testimonial-swiper" style="margin-top:2rem; overflow:hidden;">
+    <div class="swiper-wrapper" id="testimonialsWrapper"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- BMI Calculator -->
+<section>
+  <h2 style="text-align:center;">BMI <span style="color:#ff5722;">CALCULATOR</span></h2>
+  <div class="bmi-box">
+    <input type="number" id="weight" placeholder="Weight (kg)" />
+    <input type="number" id="height" placeholder="Height (cm)" />
+    <button id="calcBMI">Calculate</button>
+    <p id="bmiResult" style="margin-top:1rem; font-weight:bold;"></p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2 style="font-size:2.5rem;">GET IN <span style="color:#ff5722;">TOUCH</span></h2>
+  <div class="contact-flex">
+    <div class="contact-form glass-card">
+      <h3>Send a Message</h3>
+      <input type="text" id="msgName" placeholder="Your Name" />
+      <input type="text" id="msgText" placeholder="Your message..." />
+      <button id="whatsappMsgBtn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+      <div style="margin-top:1rem;"><strong>Timings:</strong> 6AM - 11PM (Mon-Sun)</div>
+      <div><i class="fas fa-phone-alt"></i> +91 94247 61422</div>
+      <div><i class="fas fa-map-marker-alt"></i> <a id="mapLink" href="#" target="_blank" style="color:#ff5722;">Patel tower, Green City, near samdariya public school, Karmeta, Jabalpur, MP 482002</a></div>
+    </div>
+    <div class="map-info glass-card">
+      <iframe style="border:0;" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Patel%20tower%2C%20Green%20City%2C%20near%20samdariya%20public%20school%2C%20Karmeta%2C%20Jabalpur%2C%20Madhya%20Pradesh%20482002&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+      <div style="margin-top:1rem; display:flex; gap:1rem; justify-content:center;">
+        <a id="whatsappBtnFooter" class="whatsapp-btn" style="background:#25d366; text-decoration:none; color:white;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/shreefitnessunisexgym/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com/p/Shree-Fitness-Gym-Unisex-GreenCity-Jabalpur-61566793537225/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  </div>
+  <p style="margin-top:1.5rem;">© 2025 Shree Fitness & Unisex Gym — Forge Your Legacy</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+  // Smooth scroll 
+  document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if(target) target.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('navLinks')?.classList.remove('active');
+      }
+    });
+  });
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger?.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+  // Counters animation
+  const counters = document.querySelectorAll('.stat-number');
+  const startCounter = (entry) => {
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 60;
+      const update = () => {
+        current += increment;
+        if(current < target) {
+          counter.innerText = Math.floor(current);
+          requestAnimationFrame(update);
+        } else counter.innerText = target;
+      };
+      update();
+    });
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) { startCounter(); observer.disconnect(); } });
+  }, {threshold:0.5});
+  observer.observe(document.getElementById('counterSection'));
+
+  // Trainers data (photos from placeholder but fitness style)
+  const trainers = [
+    {name:"Rohit Sharma", specialty:"Strength & Conditioning", img:"https://randomuser.me/api/portraits/men/32.jpg", social:{ig:"#",fb:"#"}},
+    {name:"Anjali Mehta", specialty:"Yoga & Mobility", img:"https://randomuser.me/api/portraits/women/68.jpg"},
+    {name:"Vikram Singh", specialty:"Bodybuilding", img:"https://randomuser.me/api/portraits/men/45.jpg"},
+    {name:"Priya Kapoor", specialty:"HIIT & Functional", img:"https://randomuser.me/api/portraits/women/90.jpg"},
+  ];
+  const trainersHTML = trainers.map(t => `<div class="trainer-card glass-card"><img src="${t.img}" alt="${t.name}"><h3>${t.name}</h3><p>${t.specialty}</p><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>`).join('');
+  document.getElementById('trainersGrid').innerHTML = trainersHTML;
+
+  // Gallery transformation images (fitness transformation style)
+  const galleryImgs = [
+    "https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop",
+    "https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop",
+    "https://images.pexels.com/photos/2261477/pexels-photo-2261477.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop",
+    "https://images.pexels.com/photos/4162499/pexels-photo-4162499.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop"
+  ];
+  const galleryHtml = galleryImgs.map(src => `<div class="gallery-item glass-card"><img src="${src}" alt="transformation"><div class="overlay" style="display:none;"></div></div>`).join('');
+  document.getElementById('galleryGrid').innerHTML = galleryHtml;
+
+  // Testimonials with avatars
+  const testimonialsData = [
+    {name:"Amit Yadav", rating:5, text:"Absolutely transformed my fitness! Trainers are top notch.", avatar:"https://randomuser.me/api/portraits/men/11.jpg"},
+    {name:"Neha Soni", rating:5, text:"Best unisex gym in Jabalpur, supportive environment and modern equipments.", avatar:"https://randomuser.me/api/portraits/women/22.jpg"},
+    {name:"Karan Verma", rating:4, text:"Elite plan gave me great results, loved the community.", avatar:"https://randomuser.me/api/portraits/men/89.jpg"}
+  ];
+  const swiperWrapper = document.getElementById('testimonialsWrapper');
+  testimonialsData.forEach(t => {
+    const stars = Array(5).fill().map((_,i)=> `<i class="fa${i<t.rating ? 's' : 'r'} fa-star"></i>`).join('');
+    swiperWrapper.innerHTML += `<div class="swiper-slide"><div style="display:flex; align-items:center; gap:15px;"><img src="${t.avatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover;"><div><h3>${t.name}</h3><div class="rating">${stars}</div></div></div><p style="margin-top:1rem;">“${t.text}”</p></div>`;
+  });
+  new Swiper('.testimonial-swiper', { loop: true, autoplay: { delay: 4000 }, pagination: { el: '.swiper-pagination', clickable: true }, slidesPerView:1, breakpoints: { 768: { slidesPerView: 2 } } });
+
+  // BMI calculate
+  document.getElementById('calcBMI').addEventListener('click',()=>{
+    let w = parseFloat(document.getElementById('weight').value);
+    let h = parseFloat(document.getElementById('height').value)/100;
+    if(w && h) { let bmi = (w/(h*h)).toFixed(1); document.getElementById('bmiResult').innerHTML = `Your BMI: ${bmi} – ${bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese'}`; }
+    else document.getElementById('bmiResult').innerHTML = "Enter valid values";
+  });
+  // WhatsApp formatted message logic (two buttons)
+  const phone = "9424761422";
+  function sendWhatsAppMsg(name, msg) { let finalMsg = `Name: ${name}%0AMessage: ${msg}`; window.open(`https://wa.me/${phone}?text=${finalMsg}`, '_blank'); }
+  document.getElementById('whatsappMsgBtn')?.addEventListener('click',()=>{
+    let name = document.getElementById('msgName').value || "Guest";
+    let txt = document.getElementById('msgText').value || "Interested in membership";
+    sendWhatsAppMsg(name, txt);
+  });
+  document.getElementById('whatsappBtnFooter')?.addEventListener('click',()=>{ sendWhatsAppMsg("Website Visitor","Hello, I'd like to know more about gym plans."); });
+  // map link open directions
+  document.getElementById('mapLink')?.addEventListener('click',(e)=>{
+    e.preventDefault();
+    window.open('https://www.google.com/maps/dir/?api=1&destination=Patel+tower+Green+City+near+samdariya+public+school+Karmeta+Jabalpur+Madhya+Pradesh+482002', '_blank');
+  });
+  // GSAP animations on scroll
+  gsap.utils.toArray('.glass-card, .plan-card, .trainer-card, .gallery-item, .bmi-box, .contact-form, .map-info').forEach(el => {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" }, opacity: 0, y: 50, duration: 0.8, ease: "power2.out" });
+  });
+  gsap.from('.hero-content', { opacity: 0, scale: 0.9, duration: 1, delay: 0.3 });
+  // also fix member count exact values to match given (300+ members, expert trainers 10+)
+  document.querySelectorAll('.stat-number')[0].setAttribute('data-target','386');
+  document.querySelectorAll('.stat-number')[1].setAttribute('data-target','12');
+  document.querySelectorAll('.stat-number')[2].setAttribute('data-target','85');
+  document.querySelectorAll('.stat-number')[3].setAttribute('data-target','7');
+  
+  // add parallax subtle effect on hero video
+  window.addEventListener('scroll', () => { const heroBg = document.querySelector('.hero-bg'); if(heroBg) heroBg.style.transform = `scale(1.05) translateY(${window.scrollY * 0.03}px)`; });
+</script>
+</body>
+</html>
